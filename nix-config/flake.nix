@@ -49,6 +49,7 @@
       specialArgs = attrs // {inherit pkgs system;};
       modules = [
         ./sys/common.nix
+        ./sys/graphical.nix
         ./sys/server.nix
         ./sys/estella.nix
       ];
