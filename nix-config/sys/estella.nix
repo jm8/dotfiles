@@ -29,4 +29,9 @@
   system.stateVersion = "26.05"; # Did you read the comment?
 
   networking.hostName = "estella";
+
+  # VA-API hardware video decoding for the Intel UHD 630 (Comet Lake)
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+  environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
+  environment.systemPackages = [ pkgs.libva-utils ];
 }
