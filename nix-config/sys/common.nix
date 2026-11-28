@@ -9,6 +9,7 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
+    pciutils
     pstree
     netcat-openbsd
     sqlite

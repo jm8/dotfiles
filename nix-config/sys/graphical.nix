@@ -8,11 +8,12 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
+    steam
     sqlitebrowser
     patchelf
-    pwninit
+    # pwninit
     musescore
-    ioquake3
+    # ioquake3
     brightnessctl
     alsa-utils
     calibre
@@ -24,12 +25,12 @@
     # radare2
     (python3.withPackages (ps: with ps; [pwntools]))
     xxd
-    asm-lsp
+    # asm-lsp
     wl-mirror
     direnv
-    vscode
+    # vscode
     go-2fa
-    kdlfmt
+    # kdlfmt
     xwayland-satellite.packages.${system}.default
     alacritty
     typst
@@ -37,8 +38,8 @@
     alejandra
     atool
     gimp
-    anki
-    azahar
+    # anki
+    # azahar
     pavucontrol
     delta
     clang-tools
@@ -69,7 +70,7 @@
     yazi
     yt-dlp
     zoxide
-    google-chrome
+    # google-chrome
     sshpass
     gdb
     file

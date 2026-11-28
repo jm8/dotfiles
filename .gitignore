@@ -1,3 +1,6 @@
 *.zwc
 fzf.zsh
 direnv.zsh
+/home/dot-config/DankMaterialShell
+/home/dot-config/mozilla/firefox
+/home/dot-config/niri/dms
