@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""pwntools terminal: run the command in the wezterm terminal named "debug".
+"""pwntools terminal: run the command in the kitty terminal named "debug".
 
 pwntools uses `pwntools-terminal` automatically when it is on PATH, or set
     context.terminal = ["pwntools-terminal"]
 
 Any gdb already running in that terminal is killed first, then the command is
-typed into its shell with wtsend. Name a terminal with CTRL+SHIFT+I.
+typed into its shell with sendkeys. Name a terminal with CTRL+SHIFT+I.
 
 This script keeps running until that gdb exits, because pwntools watches the
 terminal's pid to tell whether the debugger is still alive. When pwntools
 SIGTERMs it at exit, gdb is left running in the debug terminal.
-Set WT_DEBUG_NAME to target a terminal with a different name.
+Set PWNTOOLS_TERMINAL_NAME to target a terminal with a different name.
 """
 
 import os
@@ -20,7 +20,7 @@ import subprocess
 import sys
 import time
 
-NAME = os.environ.get("WT_DEBUG_NAME", "debug")
+NAME = os.environ.get("PWNTOOLS_TERMINAL_NAME", "debug")
 
 
 def gdb_pids(tty):
@@ -60,16 +60,16 @@ def main():
     # pwntools passes a single shell command string (or a script path).
     command = args[0] if len(args) == 1 else shlex.join(args)
 
-    res = subprocess.run(["wtsend", "-t", NAME], capture_output=True, text=True)
+    res = subprocess.run(["sendkeys", "-t", NAME], capture_output=True, text=True)
     if res.returncode != 0:
         sys.stderr.write(res.stderr)
-        subprocess.run(["notify-send", "pwntools-terminal", f"no wezterm terminal named '{NAME}'"])
+        subprocess.run(["notify-send", "pwntools-terminal", f"no kitty terminal named '{NAME}'"])
         return 1
     tty = res.stdout.strip()
     kill_gdb(tty)
 
     # @ctrl-u clears anything left on the shell's command line.
-    sent = subprocess.run(["wtsend", NAME, "@ctrl-u " + command.replace("@", "@at ")])
+    sent = subprocess.run(["sendkeys", NAME, "@ctrl-u " + command.replace("@", "@at ")])
     if sent.returncode != 0:
         return sent.returncode
 

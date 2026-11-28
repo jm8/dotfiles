@@ -38,8 +38,6 @@
     starship
     stow
     ty
-    unzip
-    wezterm
     wget
     wl-clipboard
     yazi

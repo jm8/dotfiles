@@ -124,4 +124,8 @@
   services.upower.enable = true;
 
   networking.firewall.allowedTCPPorts = [22];
+
+  boot.kernel.sysctl = {
+    "net.ipv6.conf.all.forwarding" = 1;
+  };
 }

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Send keystrokes to a named wezterm terminal (named with CTRL+SHIFT+I).
+"""Send keystrokes to a named kitty terminal (named with CTRL+SHIFT+I).
 
 usage:
-  wtsend NAME STRING     send STRING, then press Enter
-  wtsend -n NAME STRING  don't press Enter afterwards
-  wtsend NAME            read STRING from stdin
-  wtsend -l              list named terminals
-  wtsend -t NAME         print the tty of a named terminal
+  sendkeys NAME STRING     send STRING, then press Enter
+  sendkeys -n NAME STRING  don't press Enter afterwards
+  sendkeys NAME            read STRING from stdin
+  sendkeys -l              list named terminals
+  sendkeys -t NAME         print the tty of a named terminal
 
 '@' starts a key name. One space directly after a key name is consumed as
 its terminator; every other space is sent as typed.
@@ -14,7 +14,7 @@ its terminator; every other space is sent as typed.
   @up @down @left @right @home @end @insert @delete @pgup @pgdn @f1..@f12
   @ctrl-c @alt-x @ctrl-alt-d @alt-enter ...
 example:
-  wtsend build '@ctrl-c make test'   # Ctrl-C, then "make test", then Enter
+  sendkeys build '@ctrl-c make test'   # Ctrl-C, then "make test", then Enter
 """
 
 import argparse
@@ -88,28 +88,36 @@ def parse(text):
     return "".join(out)
 
 
+def rc(sock, *args, **kw):
+    return subprocess.run(["kitten", "@", "--to", f"unix:{sock}", *args], **kw)
+
+
+def tty_of(pid):
+    tty = subprocess.run(["ps", "-o", "tty=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
+    return f"/dev/{tty}" if tty and tty != "?" else None
+
+
 def named_panes():
-    """Yield (socket, pane_id, name, tty). Each launchterm window is its own
-    wezterm process (--always-new-process), so every gui socket is searched."""
+    """Yield (socket, window_id, name, tty). Each launchterm window is its own
+    kitty process, so every kitty socket is searched."""
     runtime = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
-    for sock in sorted(glob.glob(f"{runtime}/wezterm/gui-sock-*")):
+    for sock in sorted(glob.glob(f"{runtime}/kitty-*.sock")):
         try:
-            res = subprocess.run(
-                ["wezterm", "cli", "--no-auto-start", "list", "--format", "json"],
-                env={**os.environ, "WEZTERM_UNIX_SOCKET": sock},
-                capture_output=True, text=True, timeout=2,
-            )
-            panes = json.loads(res.stdout) if res.returncode == 0 else []
+            res = rc(sock, "ls", capture_output=True, text=True, timeout=2)
+            os_windows = json.loads(res.stdout) if res.returncode == 0 else []
         except (subprocess.TimeoutExpired, json.JSONDecodeError):
             continue  # stale socket
-        for p in panes:
-            if p.get("tab_title"):
-                yield sock, p["pane_id"], p["tab_title"], p.get("tty_name")
+        for osw in os_windows:
+            for tab in osw["tabs"]:
+                for w in tab["windows"]:
+                    name = w.get("user_vars", {}).get("name")
+                    if name:
+                        yield sock, w["id"], name, tty_of(w["pid"])
 
 
 def main():
     ap = argparse.ArgumentParser(
-        prog="wtsend", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+        prog="sendkeys", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
         usage=argparse.SUPPRESS,
     )
     ap.add_argument("-n", action="store_true", help="don't press Enter afterwards")
@@ -128,7 +136,7 @@ def main():
 
     target = next(((s, p, t) for s, p, n, t in named_panes() if n == args.name), None)
     if target is None:
-        print(f"wtsend: no terminal named '{args.name}'", file=sys.stderr)
+        print(f"sendkeys: no terminal named '{args.name}'", file=sys.stderr)
         return 1
     sock, pane, tty = target
     if args.t:
@@ -139,15 +147,12 @@ def main():
     try:
         data = parse(raw)
     except ValueError as e:
-        print(f"wtsend: {e}", file=sys.stderr)
+        print(f"sendkeys: {e}", file=sys.stderr)
         return 2
     if not args.n:
         data += "\r"
 
-    return subprocess.run(
-        ["wezterm", "cli", "--no-auto-start", "send-text", "--no-paste", "--pane-id", str(pane)],
-        input=data.encode(), env={**os.environ, "WEZTERM_UNIX_SOCKET": sock},
-    ).returncode
+    return rc(sock, "send-text", f"--match=id:{pane}", "--stdin", input=data.encode()).returncode
 
 
 if __name__ == "__main__":

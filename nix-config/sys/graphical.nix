@@ -8,6 +8,7 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
+    kitty
     steam
     sqlitebrowser
     patchelf
@@ -38,7 +39,7 @@
     alejandra
     atool
     gimp
-    # anki
+    anki
     # azahar
     pavucontrol
     delta
@@ -63,7 +64,7 @@
     stow
     ty
     unzip
-    wezterm
+    kitty
     wget
     wl-clipboard
     xdotool
@@ -112,6 +113,7 @@
     noto-fonts
     noto-fonts-color-emoji
     noto-fonts-cjk-sans
+    nerd-fonts.jetbrains-mono
   ];
 
   programs.niri.enable = true;
