@@ -1,0 +1,25 @@
+#User Preferences
+#Sun Nov 29 21:12:00 EST 2026
+G_FILE_CHOOSER.HEIGHT.Select\ File\ to\ Import=582
+G_FILE_CHOOSER.HEIGHT.Select\ a\ Ghidra\ Project\ Directory=600
+G_FILE_CHOOSER.VIEW_STYLE.Select\ File\ to\ Import=SimpleView
+G_FILE_CHOOSER.VIEW_STYLE.Select\ a\ Ghidra\ Project\ Directory=SimpleView
+G_FILE_CHOOSER.WIDTH.Select\ File\ to\ Import=800
+G_FILE_CHOOSER.WIDTH.Select\ a\ Ghidra\ Project\ Directory=800
+GhidraShowWhatsNew=false
+IMPORTER_DIALOG_LAST_FOLDER=/
+LAST_USED_OPTIONS_CONFIG=Standard Defaults
+LastImportFile=/home/josh/school/ctf/lab9/dlmalloc/target_patched
+LastOpenedProject=/home/josh/school/ctf/project
+ProjectDirectory=/home/josh/school/ctf/
+RECENT_0=/home/josh/school/ctf/lab9/dlmalloc
+RECENT_1=/home/josh/school/ctf/lab9/tut09-advheap
+RECENT_2=/home/josh/school/ctf/lab9/tut09-heap
+RECENT_3=/home/josh/school/ctf
+RecentProjects=/home/josh/school/ctf/project
+SHOW.HELP.NAVIGATION.AID=true
+SHOW_TIPS=true
+TIP_INDEX=1
+Theme=Class\:generic.theme.builtin.FlatLightTheme
+USER_AGREEMENT=ACCEPT
+ViewedProjects=

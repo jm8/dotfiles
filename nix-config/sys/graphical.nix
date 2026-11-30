@@ -8,6 +8,8 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
+    pwndbg.packages.${system}.default
+    pwninit
     prismlauncher
     kitty
     steam

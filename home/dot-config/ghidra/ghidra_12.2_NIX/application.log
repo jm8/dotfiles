@@ -1,0 +1,344 @@
+2026-11-29 15:57:27 INFO  (LoggingInitialization) Using log config file: jar:file:/nix/store/j4zma55fp1ba5nv5pi47vrpimjl5n8bp-ghidra-12.2/lib/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-29 15:57:27 INFO  (LoggingInitialization) Using log file: /home/josh/.config/ghidra/ghidra_12.2_NIX/application.log  
+2026-11-29 15:57:27 INFO  (Preferences) Loading user preferences: /home/josh/.config/ghidra/ghidra_12.2_NIX/preferences  
+2026-11-29 15:57:31 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-29 15:57:31 INFO  (ClassSearcher) Searching for classes...  
+2026-11-29 15:57:31 INFO  (ClassSearcher) Class search complete (925 ms)  
+2026-11-29 15:57:32 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-29 15:57:32 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-29 15:57:32 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-29 15:57:32 ERROR (UnixSystemTrustKeyStoreUtil) No readable OS CA certificate bundle found among known Linux/BSD locations.
+The process may lack read permission, the ca-certificates package may not
+be installed (common in minimal container images), or this OS distro's layout
+isn't currently supported.
+  
+2026-11-29 15:57:32 INFO  (DefaultTrustManagerFactory) Loaded 118 trusted CA certificates from the Java default trust store.  
+2026-11-29 15:57:32 INFO  (GhidraRun) User josh started Ghidra.  
+2026-11-29 15:57:32 INFO  (GhidraRun) User settings directory: /home/josh/.config/ghidra/ghidra_12.2_NIX  
+2026-11-29 15:57:32 INFO  (GhidraRun) User temp directory: /tmp/josh-ghidra  
+2026-11-29 15:57:32 INFO  (GhidraRun) User cache directory: /var/tmp/josh-ghidra  
+2026-11-29 15:57:32 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-11-29 15:57:32 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-11-29 15:57:32 DEBUG (RecoverySnapshotMgrPlugin) Recovery snapshot timer set to 5 minute(s)  
+2026-11-29 15:57:32 INFO  (GhidraRun) Ghidra startup complete (6371 ms)  
+2026-11-29 15:57:47 INFO  (DefaultProject) Creating project: /home/josh/school/ctf/project  
+2026-11-29 16:04:03 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/josh-ghidra/fscache2  
+2026-11-29 16:04:03 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-11-29 16:04:03 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-11-29 16:04:03 DEBUG (ElfHeader) Elf symbol table section .symtab linked to string table section .strtab  
+2026-11-29 16:04:03 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-11-29 16:04:03 DEBUG (ElfHeader) Elf relocation table section .rel.plt linked to symbol table section .dynsym affecting .got.plt  
+2026-11-29 16:04:06 DEBUG (SleighLanguage) Took 174ms (0ms inside lock) to initialize language /nix/store/j4zma55fp1ba5nv5pi47vrpimjl5n8bp-ghidra-12.2/lib/ghidra/Ghidra/Processors/x86/data/languages/x86.slaspec -> /nix/store/j4zma55fp1ba5nv5pi47vrpimjl5n8bp-ghidra-12.2/lib/ghidra/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-11-29 16:04:07 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-11-29 16:04:07 DEBUG (ElfHeader) Elf symbol table section .symtab linked to string table section .strtab  
+2026-11-29 16:04:07 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-11-29 16:04:07 DEBUG (ElfHeader) Elf relocation table section .rel.plt linked to symbol table section .dynsym affecting .got.plt  
+2026-11-29 16:04:07 DEBUG (ElfProgramBuilder) Discarding 16-byte alignment/filler segment_7.7 at 0804a050  
+2026-11-29 16:04:07 DEBUG (ElfProgramBuilder) Discarding 1-byte alignment/filler segment_3.8 at 080485e3  
+2026-11-29 16:04:07 DEBUG (ElfProgramBuilder) Discarding 13-byte alignment/filler segment_3.14 at 08048723  
+2026-11-29 16:04:07 DEBUG (ElfProgramBuilder) Discarding 8-byte alignment/filler segment_3.17 at 08048858  
+2026-11-29 16:04:07 DEBUG (ElfProgramBuilder) Discarding 2-byte alignment/filler segment_3.19 at 08048be2  
+2026-11-29 16:04:07 INFO  (LocalFileSystem) /home/josh/school/ctf/lab9/tut09-heap/target_patched: file created (josh)  
+2026-11-29 16:04:07 INFO  (ImporterUtilities) Additional info:
+Loading file:///home/josh/school/ctf/lab9/tut09-heap/target_patched?MD5=54c21abc242ac02e25dca2d0547ff9ba...
+ELF Relocation Failure: R_386_COPY (5, 0x5) at 0804a0a8 (Symbol = stdin) - Runtime copy not supported (4-bytes)
+ELF Relocation Failure: R_386_COPY (5, 0x5) at 0804a0b0 (Symbol = stdout) - Runtime copy not supported (4-bytes)
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .jcr to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'target_patched' to imported libraries...
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [//home/josh/school/ctf/lab9/tut09-heap/target_patched] - 17 unresolved symbols, no external libraries configured - skipping
+  
+2026-11-29 16:04:16 DEBUG (ToolTaskManager) Background processing started...  
+2026-11-29 16:04:16 DEBUG (ToolTaskManager) Task Start: Auto Analysis  
+2026-11-29 16:04:16 INFO  (DWARFImporter) Added 30 source map entries  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF ver[2, 4], 4 compUnits, 18 DIES, import - total elapsed: 27ms  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF data type import - elapsed: 8ms  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF func & symbol import - elapsed: 9ms  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF types imported: 11  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF enums from macros - elapsed: 1ms  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF compile dirs: [/tmp/nix-build-glibc-2.23.drv-0/glibc-2.23/csu]  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF producers: [GNU AS 2.26, GNU C 4.8.3 -mpreferred-stack-boundary=4 -mtune=generic -march=i686 -g -ggdb -O2 -std=gnu11 -fgnu89-inline -fmerge-all-constants -frounding-math -ftls-model=initial-exec]  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF source languages: [DW_LANG_C89, DW_LANG_Mips_Assembler]  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/start.S  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF compUnit: init.c  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/crti.S  
+2026-11-29 16:04:16 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/crtn.S  
+2026-11-29 16:04:16 INFO  (DecompilerSwitchAnalyzer) hit non-returning function, restarting decompiler switch analyzer later  
+2026-11-29 16:04:18 DEBUG (FidAnalyzer) No FID Libraries apply for language x86:LE:32:default  
+2026-11-29 16:04:18 INFO  (PackedDatabaseCache) Packed database cache: /var/tmp/josh-ghidra/packed-db-cache  
+2026-11-29 16:04:18 DEBUG (PackedDatabaseCache) Caching packed database: /nix/store/j4zma55fp1ba5nv5pi47vrpimjl5n8bp-ghidra-12.2/lib/ghidra/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-11-29 16:04:18 DEBUG (PackedDatabase) Unpacking database /nix/store/j4zma55fp1ba5nv5pi47vrpimjl5n8bp-ghidra-12.2/lib/ghidra/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt -> /var/tmp/josh-ghidra/packed-db-cache/pdb9AF9ECFA/db.1.gbf  
+2026-11-29 16:04:18 DEBUG (PackedDatabaseCache) Cache update completed: /nix/store/j4zma55fp1ba5nv5pi47vrpimjl5n8bp-ghidra-12.2/lib/ghidra/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-11-29 16:04:18 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-11-29 16:04:18 INFO  (ExternalSymbolResolverAnalyzer) Resolving External Symbols of [/home/josh/school/ctf/lab9/tut09-heap/target_patched] - 18 unresolved symbols, no external libraries configured - skipping  
+2026-11-29 16:04:20 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.213 secs
+    Apply Data Archives                        0.208 secs
+    Call Convention ID                         0.249 secs
+    Call-Fixup Installer                       0.001 secs
+    Create Address Tables                      0.002 secs
+    Create Function                            0.013 secs
+    DWARF                                      0.058 secs
+    Data Reference                             0.010 secs
+    Decompiler Switch Analysis                 0.029 secs
+    Decompiler Switch Analysis - One Time      0.976 secs
+    Demangler GNU                              0.028 secs
+    Disassemble                                0.001 secs
+    Disassemble Entry Points                   0.055 secs
+    ELF Scalar Operand References              0.008 secs
+    Embedded Media                             0.001 secs
+    External Entry References                  0.001 secs
+    External Symbol Resolver                   0.001 secs
+    Function ID                                0.023 secs
+    Function Start Pre Search                  0.004 secs
+    Function Start Search                      0.006 secs
+    Function Start Search After Code           0.001 secs
+    Function Start Search After Data           0.002 secs
+    GCC Exception Handlers                     0.020 secs
+    Non-Returning Functions - Discovered       0.001 secs
+    Non-Returning Functions - Known            0.003 secs
+    Reference                                  0.017 secs
+    Shared Return Calls                        0.004 secs
+    Source Language Support                    0.004 secs
+    Stack                                      0.021 secs
+    Subroutine References                      0.003 secs
+    Variadic Function Signature Override       1.421 secs
+    X86 Function Callee Purge                  0.003 secs
+    x86 Constant Reference Analyzer            0.038 secs
+-----------------------------------------------------
+     Total Time   3 secs
+-----------------------------------------------------
+  
+2026-11-29 16:04:20 DEBUG (ToolTaskManager) Start: Auto Analysis  
+2026-11-29 16:04:20 DEBUG (ToolTaskManager) Completed: Auto Analysis (0.0 secs)  
+2026-11-29 16:04:20 DEBUG (ToolTaskManager) Task Completed: Auto Analysis (3.625 secs)  
+2026-11-29 16:04:20 DEBUG (ToolTaskManager) Background processing complete (3.625 secs)  
+2026-11-29 16:05:28 DEBUG (ToolTaskManager) Background processing started...  
+2026-11-29 16:05:28 DEBUG (ToolTaskManager) Task Start: Create TerminatedCString  
+2026-11-29 16:05:28 DEBUG (ToolTaskManager) Start: Auto Analysis  
+2026-11-29 16:05:28 DEBUG (ToolTaskManager) Completed: Auto Analysis (0.001 secs)  
+2026-11-29 16:05:28 DEBUG (ToolTaskManager) Task Completed: Create TerminatedCString (0.062 secs)  
+2026-11-29 16:05:28 DEBUG (ToolTaskManager) Background processing complete (0.062 secs)  
+2026-11-29 16:06:20 DEBUG (ToolTaskManager) Background processing started...  
+2026-11-29 16:06:20 DEBUG (ToolTaskManager) Task Start: Edit Label  
+2026-11-29 16:06:20 DEBUG (ToolTaskManager) Task Completed: Edit Label (0.019 secs)  
+2026-11-29 16:06:20 DEBUG (ToolTaskManager) Task Start: Edit Label  
+2026-11-29 16:06:20 DEBUG (ToolTaskManager) Task Completed: Edit Label (0.0 secs)  
+2026-11-29 16:06:20 DEBUG (ToolTaskManager) Background processing complete (0.019 secs)  
+2026-11-29 16:08:58 DEBUG (ToolTaskManager) Background processing started...  
+2026-11-29 16:08:58 DEBUG (ToolTaskManager) Task Start: Fill Out Structure  
+2026-11-29 16:08:59 DEBUG (ToolTaskManager) Background processing complete (0.248 secs)  
+2026-11-29 16:08:59 ERROR (ToolTaskManager) Fill Out Structure Failed: Failed to fill-out structure  
+2026-11-29 16:09:03 DEBUG (ToolTaskManager) Background processing started...  
+2026-11-29 16:09:03 DEBUG (ToolTaskManager) Task Start: Fill Out Structure  
+2026-11-29 16:09:04 DEBUG (ToolTaskManager) Background processing complete (0.243 secs)  
+2026-11-29 16:09:04 ERROR (ToolTaskManager) Fill Out Structure Failed: Failed to fill-out structure  
+2026-11-29 16:09:25 DEBUG (ToolTaskManager) Background processing started...  
+2026-11-29 16:09:25 DEBUG (ToolTaskManager) Task Start: Fill Out Structure  
+2026-11-29 16:09:25 DEBUG (ToolTaskManager) Background processing complete (0.244 secs)  
+2026-11-29 16:09:25 ERROR (ToolTaskManager) Fill Out Structure Failed: Failed to fill-out structure  
+2026-11-29 16:36:25 DEBUG (ToolTaskManager) Background processing started...  
+2026-11-29 16:36:25 DEBUG (ToolTaskManager) Task Start: Edit Label  
+2026-11-29 16:36:25 DEBUG (ToolTaskManager) Task Completed: Edit Label (0.022 secs)  
+2026-11-29 16:36:25 DEBUG (ToolTaskManager) Task Start: Edit Label  
+2026-11-29 16:36:25 DEBUG (ToolTaskManager) Task Completed: Edit Label (0.0 secs)  
+2026-11-29 16:36:25 DEBUG (ToolTaskManager) Background processing complete (0.022 secs)  
+2026-11-29 16:37:47 INFO  (RecoveryMgr) Sun Nov 29 16:37:47 EST 2026 Recovery snapshot created: /home/josh/school/ctf/project.rep/idata/00/~00000000.db/snapshotA.grf  
+2026-11-29 19:29:53 INFO  (LocalFileSystem) /udf_7f002b33f30378995368603: file created (josh)  
+2026-11-29 19:30:07 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-11-29 19:30:07 DEBUG (ElfHeader) Elf symbol table section .symtab linked to string table section .strtab  
+2026-11-29 19:30:07 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-11-29 19:30:09 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-11-29 19:30:09 DEBUG (ElfHeader) Elf symbol table section .symtab linked to string table section .strtab  
+2026-11-29 19:30:09 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-11-29 19:30:09 DEBUG (ElfProgramBuilder) Discarding 1-byte alignment/filler segment_3.8 at 080485a5  
+2026-11-29 19:30:09 DEBUG (ElfProgramBuilder) Discarding 1-byte alignment/filler segment_3.13 at 080486ef  
+2026-11-29 19:30:09 DEBUG (ElfProgramBuilder) Discarding 8-byte alignment/filler segment_3.16 at 08048798  
+2026-11-29 19:30:09 INFO  (LocalFileSystem) /home/josh/school/ctf/lab9/tut09-advheap/target_patched: file created (josh)  
+2026-11-29 19:30:09 INFO  (ImporterUtilities) Additional info:
+Loading file:///home/josh/school/ctf/lab9/tut09-advheap/target_patched?MD5=d9d27e96609337896d787d56488aa4fd...
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'target_patched' to imported libraries...
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [//home/josh/school/ctf/lab9/tut09-advheap/target_patched] - 18 unresolved symbols, no external libraries configured - skipping
+  
+2026-11-29 19:30:13 DEBUG (PackedDatabaseCache) Using cached packed database: /nix/store/j4zma55fp1ba5nv5pi47vrpimjl5n8bp-ghidra-12.2/lib/ghidra/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-11-29 19:30:15 DEBUG (ToolTaskManager) Background processing started...  
+2026-11-29 19:30:15 DEBUG (ToolTaskManager) Task Start: Auto Analysis  
+2026-11-29 19:30:15 INFO  (DWARFImporter) Added 124 source map entries  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF ver[2, 4], 5 compUnits, 279 DIES, import - total elapsed: 54ms  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF data type import - elapsed: 12ms  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF func & symbol import - elapsed: 15ms  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF types imported: 36  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF compile dirs: [/build/glibc-2.26/csu, /home/seclab/seclab-open/lab/lab/lab09/tut09-advheap]  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF producers: [GNU AS 2.28.1, GNU C11 5.3.0 -mpreferred-stack-boundary=4 -mtune=generic -march=i686 -g -ggdb -O2 -std=gnu11 -fgnu89-inline -fmerge-all-constants -frounding-math -fno-stack-protector -ftls-model=initial-exec -fPIC -fno-strict-overflow, GNU C11 7.3.0 -mtune=generic -march=i686 -g -O0 -O2 -fstack-protector-strong -fPIC -fno-strict-overflow --param ssp-buffer-size=4]  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF source languages: [DW_LANG_C99, DW_LANG_Mips_Assembler]  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/start.S  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF compUnit: init.c  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/crti.S  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF compUnit: target.c  
+2026-11-29 19:30:15 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/crtn.S  
+2026-11-29 19:30:15 INFO  (DecompilerSwitchAnalyzer) hit non-returning function, restarting decompiler switch analyzer later  
+2026-11-29 19:30:17 DEBUG (FidAnalyzer) No FID Libraries apply for language x86:LE:32:default  
+2026-11-29 19:30:17 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-11-29 19:30:17 INFO  (ExternalSymbolResolverAnalyzer) Resolving External Symbols of [/home/josh/school/ctf/lab9/tut09-advheap/target_patched] - 19 unresolved symbols, no external libraries configured - skipping  
+2026-11-29 19:30:18 INFO  (FormatStringAnalyzer) No functions detected that make variadic function calls with format strings containing format specifiers  
+2026-11-29 19:30:18 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.007 secs
+    Apply Data Archives                        0.112 secs
+    Call Convention ID                         0.238 secs
+    Call-Fixup Installer                       0.002 secs
+    Create Address Tables                      0.001 secs
+    Create Function                            0.007 secs
+    DWARF                                      0.064 secs
+    Data Reference                             0.024 secs
+    Decompiler Switch Analysis                 0.008 secs
+    Decompiler Switch Analysis - One Time      1.655 secs
+    Demangler GNU                              0.005 secs
+    Disassemble                                0.001 secs
+    Disassemble Entry Points                   0.061 secs
+    Disassemble Entry Points - One Time        0.001 secs
+    ELF Scalar Operand References              0.013 secs
+    Embedded Media                             0.003 secs
+    External Entry References                  0.001 secs
+    External Symbol Resolver                   0.001 secs
+    Function ID                                0.000 secs
+    Function Start Pre Search                  0.005 secs
+    Function Start Search                      0.005 secs
+    Function Start Search After Code           0.001 secs
+    Function Start Search After Data           0.001 secs
+    GCC Exception Handlers                     0.009 secs
+    Non-Returning Functions - Discovered       0.012 secs
+    Non-Returning Functions - Known            0.001 secs
+    Reference                                  0.026 secs
+    Shared Return Calls                        0.001 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.018 secs
+    Subroutine References                      0.004 secs
+    Variadic Function Signature Override       0.003 secs
+    X86 Function Callee Purge                  0.002 secs
+    x86 Constant Reference Analyzer            0.043 secs
+-----------------------------------------------------
+     Total Time   2 secs
+-----------------------------------------------------
+  
+2026-11-29 19:30:18 DEBUG (ToolTaskManager) Start: Auto Analysis  
+2026-11-29 19:30:18 DEBUG (ToolTaskManager) Completed: Auto Analysis (0.0 secs)  
+2026-11-29 19:30:18 DEBUG (ToolTaskManager) Task Completed: Auto Analysis (2.404 secs)  
+2026-11-29 19:30:18 DEBUG (ToolTaskManager) Background processing complete (2.404 secs)  
+2026-11-29 19:32:47 INFO  (RecoveryMgr) Sun Nov 29 19:32:47 EST 2026 Recovery snapshot created: /home/josh/school/ctf/project.rep/idata/00/~00000001.db/snapshotA.grf  
+2026-11-29 20:58:58 DEBUG (ToolTaskManager) Background processing started...  
+2026-11-29 20:58:58 DEBUG (ToolTaskManager) Task Start: Create TerminatedCString  
+2026-11-29 20:58:58 DEBUG (ToolTaskManager) Start: Auto Analysis  
+2026-11-29 20:58:58 DEBUG (ToolTaskManager) Completed: Auto Analysis (0.001 secs)  
+2026-11-29 20:58:58 DEBUG (ToolTaskManager) Task Completed: Create TerminatedCString (0.026 secs)  
+2026-11-29 20:58:58 DEBUG (ToolTaskManager) Background processing complete (0.027 secs)  
+2026-11-29 21:02:47 INFO  (RecoveryMgr) Sun Nov 29 21:02:47 EST 2026 Recovery snapshot created: /home/josh/school/ctf/project.rep/idata/00/~00000001.db/snapshotB.grf  
+2026-11-29 21:11:38 INFO  (LocalFileSystem) /udf_7f002b6c742740687634373: file created (josh)  
+2026-11-29 21:11:47 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-11-29 21:11:47 DEBUG (ElfHeader) Elf symbol table section .symtab linked to string table section .strtab  
+2026-11-29 21:11:47 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-11-29 21:11:47 DEBUG (ElfHeader) Elf relocation table section .rel.plt linked to symbol table section .dynsym affecting .got.plt  
+2026-11-29 21:11:49 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-11-29 21:11:49 DEBUG (ElfHeader) Elf symbol table section .symtab linked to string table section .strtab  
+2026-11-29 21:11:49 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-11-29 21:11:49 DEBUG (ElfHeader) Elf relocation table section .rel.plt linked to symbol table section .dynsym affecting .got.plt  
+2026-11-29 21:11:49 DEBUG (ElfProgramBuilder) Discarding 12-byte alignment/filler segment_7.7 at 0804c054  
+2026-11-29 21:11:49 DEBUG (ElfProgramBuilder) Discarding 1-byte alignment/filler segment_3.13 at 0804886f  
+2026-11-29 21:11:49 DEBUG (ElfProgramBuilder) Discarding 8-byte alignment/filler segment_3.16 at 080489a8  
+2026-11-29 21:11:49 DEBUG (ElfProgramBuilder) Discarding 2-byte alignment/filler segment_3.18 at 08049e92  
+2026-11-29 21:11:49 DEBUG (ElfProgramBuilder) Discarding 3-byte alignment/filler segment_3.21 at 08049f4d  
+2026-11-29 21:11:49 INFO  (LocalFileSystem) /home/josh/school/ctf/lab9/dlmalloc/target_patched: file created (josh)  
+2026-11-29 21:11:49 INFO  (ImporterUtilities) Additional info:
+Loading file:///home/josh/school/ctf/lab9/dlmalloc/target_patched?MD5=eac1f238975f96493691d1b27773eb89...
+ELF Relocation Failure: R_386_COPY (5, 0x5) at 0804cca0 (Symbol = stderr) - Runtime copy not supported (4-bytes)
+ELF Relocation Failure: R_386_COPY (5, 0x5) at 0804cca4 (Symbol = stdin) - Runtime copy not supported (4-bytes)
+ELF Relocation Failure: R_386_COPY (5, 0x5) at 0804cca8 (Symbol = stdout) - Runtime copy not supported (4-bytes)
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .jcr to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'target_patched' to imported libraries...
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [//home/josh/school/ctf/lab9/dlmalloc/target_patched] - 18 unresolved symbols, no external libraries configured - skipping
+  
+2026-11-29 21:11:52 DEBUG (PackedDatabaseCache) Using cached packed database: /nix/store/j4zma55fp1ba5nv5pi47vrpimjl5n8bp-ghidra-12.2/lib/ghidra/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-11-29 21:11:56 DEBUG (ToolTaskManager) Background processing started...  
+2026-11-29 21:11:56 DEBUG (ToolTaskManager) Task Start: Auto Analysis  
+2026-11-29 21:11:56 INFO  (DWARFImporter) Added 30 source map entries  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF ver[2, 4], 4 compUnits, 18 DIES, import - total elapsed: 26ms  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF data type import - elapsed: 19ms  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF func & symbol import - elapsed: 3ms  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF types imported: 11  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF compile dirs: [/tmp/nix-build-glibc-2.23.drv-0/glibc-2.23/csu]  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF producers: [GNU AS 2.26, GNU C 4.8.3 -mpreferred-stack-boundary=4 -mtune=generic -march=i686 -g -ggdb -O2 -std=gnu11 -fgnu89-inline -fmerge-all-constants -frounding-math -ftls-model=initial-exec]  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF source languages: [DW_LANG_C89, DW_LANG_Mips_Assembler]  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/start.S  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF compUnit: init.c  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/crti.S  
+2026-11-29 21:11:56 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/crtn.S  
+2026-11-29 21:11:56 INFO  (DecompilerSwitchAnalyzer) hit non-returning function, restarting decompiler switch analyzer later  
+2026-11-29 21:11:57 DEBUG (FidAnalyzer) No FID Libraries apply for language x86:LE:32:default  
+2026-11-29 21:11:57 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-11-29 21:11:58 INFO  (ExternalSymbolResolverAnalyzer) Resolving External Symbols of [/home/josh/school/ctf/lab9/dlmalloc/target_patched] - 19 unresolved symbols, no external libraries configured - skipping  
+2026-11-29 21:12:00 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.007 secs
+    Apply Data Archives                        0.137 secs
+    Call Convention ID                         1.024 secs
+    Call-Fixup Installer                       0.003 secs
+    Create Address Tables                      0.004 secs
+    Create Address Tables - One Time           0.032 secs
+    Create Function                            0.009 secs
+    DWARF                                      0.031 secs
+    Data Reference                             0.008 secs
+    Decompiler Switch Analysis                 0.012 secs
+    Decompiler Switch Analysis - One Time      0.949 secs
+    Demangler GNU                              0.008 secs
+    Disassemble                                0.000 secs
+    Disassemble Entry Points                   0.091 secs
+    ELF Scalar Operand References              0.028 secs
+    Embedded Media                             0.002 secs
+    External Entry References                  0.000 secs
+    External Symbol Resolver                   0.000 secs
+    Function ID                                0.000 secs
+    Function Start Pre Search                  0.003 secs
+    Function Start Search                      0.005 secs
+    Function Start Search After Code           0.003 secs
+    Function Start Search After Data           0.006 secs
+    GCC Exception Handlers                     0.013 secs
+    Non-Returning Functions - Discovered       0.004 secs
+    Non-Returning Functions - Known            0.001 secs
+    Reference                                  0.021 secs
+    Shared Return Calls                        0.007 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.057 secs
+    Subroutine References                      0.005 secs
+    Variadic Function Signature Override       1.894 secs
+    X86 Function Callee Purge                  0.002 secs
+    x86 Constant Reference Analyzer            0.103 secs
+-----------------------------------------------------
+     Total Time   4 secs
+-----------------------------------------------------
+  
+2026-11-29 21:12:00 DEBUG (ToolTaskManager) Start: Auto Analysis  
+2026-11-29 21:12:00 DEBUG (ToolTaskManager) Completed: Auto Analysis (0.0 secs)  
+2026-11-29 21:12:00 DEBUG (ToolTaskManager) Task Completed: Auto Analysis (4.539 secs)  
+2026-11-29 21:12:00 DEBUG (ToolTaskManager) Background processing complete (4.539 secs)  
+2026-11-29 21:12:47 INFO  (RecoveryMgr) Sun Nov 29 21:12:47 EST 2026 Recovery snapshot created: /home/josh/school/ctf/project.rep/idata/00/~00000002.db/snapshotA.grf  
