@@ -8,6 +8,7 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
+    ltrace
     pwndbg.packages.${system}.default
     pwninit
     prismlauncher

@@ -342,3 +342,88 @@ Resolving External Symbols of [//home/josh/school/ctf/lab9/dlmalloc/target_patch
 2026-11-29 21:12:00 DEBUG (ToolTaskManager) Task Completed: Auto Analysis (4.539 secs)  
 2026-11-29 21:12:00 DEBUG (ToolTaskManager) Background processing complete (4.539 secs)  
 2026-11-29 21:12:47 INFO  (RecoveryMgr) Sun Nov 29 21:12:47 EST 2026 Recovery snapshot created: /home/josh/school/ctf/project.rep/idata/00/~00000002.db/snapshotA.grf  
+2026-12-01 23:05:10 INFO  (LocalFileSystem) /udf_7f002852d48841177287726: file created (josh)  
+2026-12-01 23:05:19 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-12-01 23:05:19 DEBUG (ElfHeader) Elf symbol table section .symtab linked to string table section .strtab  
+2026-12-01 23:05:19 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-12-01 23:05:21 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-12-01 23:05:21 DEBUG (ElfHeader) Elf symbol table section .symtab linked to string table section .strtab  
+2026-12-01 23:05:21 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-12-01 23:05:22 DEBUG (ElfProgramBuilder) Discarding 1-byte alignment/filler segment_1.6 at 000106b3  
+2026-12-01 23:05:22 DEBUG (ElfProgramBuilder) Discarding 1-byte alignment/filler segment_1.11 at 0001082f  
+2026-12-01 23:05:22 DEBUG (ElfProgramBuilder) Discarding 8-byte alignment/filler segment_1.14 at 000108c8  
+2026-12-01 23:05:22 INFO  (LocalFileSystem) /home/josh/school/ctf/lab9/ptmalloc/target_patched: file created (josh)  
+2026-12-01 23:05:22 INFO  (ImporterUtilities) Additional info:
+Loading file:///home/josh/school/ctf/lab9/ptmalloc/target_patched?MD5=7ecfc3dd9058ecca89e67e103901d909...
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .jcr to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'target_patched' to imported libraries...
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [//home/josh/school/ctf/lab9/ptmalloc/target_patched] - 16 unresolved symbols, no external libraries configured - skipping
+  
+2026-12-01 23:05:25 DEBUG (PackedDatabaseCache) Using cached packed database: /nix/store/j4zma55fp1ba5nv5pi47vrpimjl5n8bp-ghidra-12.2/lib/ghidra/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-12-01 23:05:28 DEBUG (ToolTaskManager) Background processing started...  
+2026-12-01 23:05:28 DEBUG (ToolTaskManager) Task Start: Auto Analysis  
+2026-12-01 23:05:28 INFO  (DWARFImporter) Added 36 source map entries  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF ver[2, 4], 4 compUnits, 18 DIES, import - total elapsed: 10ms  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF data type import - elapsed: 4ms  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF func & symbol import - elapsed: 2ms  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF types imported: 11  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF compile dirs: [/tmp/nix-build-glibc-2.23.drv-0/glibc-2.23/csu]  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF producers: [GNU AS 2.26, GNU C 4.8.3 -mpreferred-stack-boundary=4 -mtune=generic -march=i686 -g -ggdb -O2 -std=gnu11 -fgnu89-inline -fmerge-all-constants -frounding-math -ftls-model=initial-exec]  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF source languages: [DW_LANG_C89, DW_LANG_Mips_Assembler]  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/start.S  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF compUnit: init.c  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/crti.S  
+2026-12-01 23:05:28 INFO  (DWARFImportSummary) DWARF compUnit: ../sysdeps/i386/crtn.S  
+2026-12-01 23:05:31 DEBUG (FidAnalyzer) No FID Libraries apply for language x86:LE:32:default  
+2026-12-01 23:05:31 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-12-01 23:05:32 INFO  (ExternalSymbolResolverAnalyzer) Resolving External Symbols of [/home/josh/school/ctf/lab9/ptmalloc/target_patched] - 20 unresolved symbols, no external libraries configured - skipping  
+2026-12-01 23:05:33 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.005 secs
+    Apply Data Archives                        0.155 secs
+    Call Convention ID                         0.241 secs
+    Call-Fixup Installer                       0.001 secs
+    Create Address Tables                      0.002 secs
+    Create Function                            0.022 secs
+    DWARF                                      0.013 secs
+    Data Reference                             0.009 secs
+    Decompiler Switch Analysis                 2.639 secs
+    Demangler GNU                              0.011 secs
+    Disassemble                                0.001 secs
+    Disassemble Entry Points                   0.046 secs
+    ELF Scalar Operand References              0.008 secs
+    Embedded Media                             0.004 secs
+    External Entry References                  0.001 secs
+    External Symbol Resolver                   0.000 secs
+    Function ID                                0.001 secs
+    Function Start Pre Search                  0.006 secs
+    Function Start Search                      0.005 secs
+    Function Start Search After Code           0.000 secs
+    Function Start Search After Data           0.001 secs
+    GCC Exception Handlers                     0.007 secs
+    Non-Returning Functions - Discovered       0.002 secs
+    Non-Returning Functions - Known            0.002 secs
+    Reference                                  0.010 secs
+    Shared Return Calls                        0.006 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.011 secs
+    Subroutine References                      0.002 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       1.396 secs
+    X86 Function Callee Purge                  0.001 secs
+    x86 Constant Reference Analyzer            0.024 secs
+-----------------------------------------------------
+     Total Time   4 secs
+-----------------------------------------------------
+  
+2026-12-01 23:05:33 DEBUG (ToolTaskManager) Start: Auto Analysis  
+2026-12-01 23:05:33 DEBUG (ToolTaskManager) Completed: Auto Analysis (0.0 secs)  
+2026-12-01 23:05:33 DEBUG (ToolTaskManager) Task Completed: Auto Analysis (4.758 secs)  
+2026-12-01 23:05:33 DEBUG (ToolTaskManager) Background processing complete (4.759 secs)  
