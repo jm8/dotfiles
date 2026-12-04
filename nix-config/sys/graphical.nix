@@ -8,6 +8,7 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
+    zathura
     ltrace
     pwndbg.packages.${system}.default
     pwninit
