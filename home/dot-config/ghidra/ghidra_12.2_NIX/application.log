@@ -427,3 +427,110 @@ Resolving External Symbols of [//home/josh/school/ctf/lab9/ptmalloc/target_patch
 2026-12-01 23:05:33 DEBUG (ToolTaskManager) Completed: Auto Analysis (0.0 secs)  
 2026-12-01 23:05:33 DEBUG (ToolTaskManager) Task Completed: Auto Analysis (4.758 secs)  
 2026-12-01 23:05:33 DEBUG (ToolTaskManager) Background processing complete (4.759 secs)  
+2026-12-02 22:06:34 INFO  (LocalFileSystem) /udf_7f002aec3228453524632110: file created (josh)  
+2026-12-02 22:06:53 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-12-02 22:06:53 DEBUG (ElfHeader) Elf symbol table section .symtab linked to string table section .strtab  
+2026-12-02 22:06:53 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-12-02 22:06:53 DEBUG (ElfHeader) Elf relocation table section .rel.plt linked to symbol table section .dynsym affecting .got.plt  
+2026-12-02 22:06:55 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2026-12-02 22:06:55 DEBUG (ElfHeader) Elf symbol table section .symtab linked to string table section .strtab  
+2026-12-02 22:06:55 DEBUG (ElfHeader) Elf relocation table section .rel.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2026-12-02 22:06:55 DEBUG (ElfHeader) Elf relocation table section .rel.plt linked to symbol table section .dynsym affecting .got.plt  
+2026-12-02 22:06:55 DEBUG (ElfProgramBuilder) Discarding 1-byte alignment/filler segment_2.3 at 080481a7  
+2026-12-02 22:06:55 DEBUG (ElfProgramBuilder) Discarding 1-byte alignment/filler segment_2.9 at 0804844d  
+2026-12-02 22:06:55 DEBUG (ElfProgramBuilder) Discarding 2-byte alignment/filler segment_2.11 at 0804847a  
+2026-12-02 22:06:55 INFO  (LocalFileSystem) /home/josh/school/ctf/lab9/uaf-basic/target: file created (josh)  
+2026-12-02 22:06:55 INFO  (ImporterUtilities) Additional info:
+Loading file:///home/josh/school/ctf/lab9/uaf-basic/target?MD5=bbc4c3d769e268dad9b1d4841d02c303...
+Setting block .init_array to read-only
+Setting block .fini_array to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'target' to imported libraries...
+  [libc.so.6] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [//home/josh/school/ctf/lab9/uaf-basic/target] - 18 unresolved symbols, no external libraries configured - skipping
+  
+2026-12-02 22:06:58 DEBUG (PackedDatabaseCache) Using cached packed database: /nix/store/j4zma55fp1ba5nv5pi47vrpimjl5n8bp-ghidra-12.2/lib/ghidra/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt  
+2026-12-02 22:07:02 DEBUG (ToolTaskManager) Background processing started...  
+2026-12-02 22:07:02 DEBUG (ToolTaskManager) Task Start: Auto Analysis  
+2026-12-02 22:07:02 INFO  (ExternalDebugFileSectionProvider) DWARF external debug information found: [BuildIdDebugInfo [buildId=[-98, 81, 71, 72, 51, -19, -13, 87, -83, -85, 102, -127, 117, -78, -27, 18, -9, -13, 65, 108], objectType=DEBUGINFO, ]]  
+2026-12-02 22:07:02 DEBUG (LocalDirDebugInfoDProvider) Finished cache cleanup of debug files in /var/tmp/josh-ghidra/debuginfo-cache, deleted 0 files, 0 total bytes  
+2026-12-02 22:07:02 INFO  (ExternalDebugFileSectionProvider) DWARF External Debug File: found: /home/josh/.cache/debuginfod_client/9e51474833edf357adab668175b2e512f7f3416c/debuginfo  
+2026-12-02 22:07:02 ERROR (ElfLoader) Error while generating Elf import options ghidra.app.util.bin.format.elf.ElfException: java.io.IOException: Unable to read past EOF: 0, 4
+	at ghidra.app.util.bin.format.elf.ElfHeader.<init>(ElfHeader.java:183)
+	at ghidra.app.util.opinion.ElfLoaderOptionsFactory.addOptions(ElfLoaderOptionsFactory.java:80)
+	at ghidra.app.util.opinion.ElfLoader.getDefaultOptions(ElfLoader.java:92)
+	at ghidra.app.util.bin.format.dwarf.sectionprovider.ExternalDebugFileSectionProvider.createExternalSectionProviderFor(ExternalDebugFileSectionProvider.java:88)
+	at ghidra.app.util.bin.format.dwarf.sectionprovider.DWARFSectionProviderFactory.createSectionProviderFor(DWARFSectionProviderFactory.java:67)
+	at ghidra.app.plugin.core.analysis.DWARFAnalyzer.added(DWARFAnalyzer.java:87)
+	at ghidra.app.plugin.core.analysis.AnalysisScheduler.runAnalyzer(AnalysisScheduler.java:186)
+	at ghidra.app.plugin.core.analysis.AnalysisTask.applyTo(AnalysisTask.java:37)
+	at ghidra.app.plugin.core.analysis.AnalysisTask.applyTo(AnalysisTask.java:24)
+	at ghidra.app.plugin.core.analysis.AutoAnalysisManager$AnalysisTaskWrapper.run(AutoAnalysisManager.java:661)
+	at ghidra.app.plugin.core.analysis.AutoAnalysisManager.startAnalysis(AutoAnalysisManager.java:761)
+	at ghidra.app.plugin.core.analysis.AutoAnalysisManager.startAnalysis(AutoAnalysisManager.java:640)
+	at ghidra.app.plugin.core.analysis.AutoAnalysisManager.startAnalysis(AutoAnalysisManager.java:605)
+	at ghidra.app.plugin.core.analysis.AnalysisBackgroundCommand.applyTo(AnalysisBackgroundCommand.java:55)
+	at ghidra.app.plugin.core.analysis.AnalysisBackgroundCommand.applyTo(AnalysisBackgroundCommand.java:33)
+	at ghidra.framework.plugintool.mgr.BackgroundCommandTask.run(BackgroundCommandTask.java:103)
+	at ghidra.framework.plugintool.mgr.ToolTaskManager.run(ToolTaskManager.java:351)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.io.IOException: Unable to read past EOF: 0, 4
+	at ghidra.app.util.bin.FileByteProvider.ensureBounds(FileByteProvider.java:275)
+	at ghidra.app.util.bin.FileByteProvider.readBytes(FileByteProvider.java:129)
+	at ghidra.app.util.bin.format.elf.ElfHeader.<init>(ElfHeader.java:114)
+	... 17 more
+ 
+2026-12-02 22:07:02 INFO  (DWARFAnalyzer) Unable to find DWARF information, skipping DWARF analysis  
+2026-12-02 22:07:02 INFO  (DecompilerSwitchAnalyzer) hit non-returning function, restarting decompiler switch analyzer later  
+2026-12-02 22:07:04 DEBUG (FidAnalyzer) No FID Libraries apply for language x86:LE:32:default  
+2026-12-02 22:07:04 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib  
+2026-12-02 22:07:05 INFO  (ExternalSymbolResolverAnalyzer) Resolving External Symbols of [/home/josh/school/ctf/lab9/uaf-basic/target] - 19 unresolved symbols, no external libraries configured - skipping  
+2026-12-02 22:07:06 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.004 secs
+    Apply Data Archives                        0.112 secs
+    Call Convention ID                         0.233 secs
+    Call-Fixup Installer                       0.002 secs
+    Create Address Tables                      0.001 secs
+    Create Function                            0.009 secs
+    DWARF                                      0.023 secs
+    Data Reference                             0.004 secs
+    Decompiler Switch Analysis                 0.008 secs
+    Decompiler Switch Analysis - One Time      2.378 secs
+    Demangler GNU                              0.005 secs
+    Disassemble                                0.000 secs
+    Disassemble Entry Points                   0.039 secs
+    Disassemble Entry Points - One Time        0.001 secs
+    ELF Scalar Operand References              0.006 secs
+    Embedded Media                             0.001 secs
+    External Entry References                  0.000 secs
+    External Symbol Resolver                   0.000 secs
+    Function ID                                0.001 secs
+    Function Start Pre Search                  0.003 secs
+    Function Start Search                      0.005 secs
+    Function Start Search After Code           0.001 secs
+    Function Start Search After Data           0.000 secs
+    GCC Exception Handlers                     0.015 secs
+    Non-Returning Functions - Discovered       0.002 secs
+    Non-Returning Functions - Known            0.008 secs
+    Reference                                  0.006 secs
+    Shared Return Calls                        0.005 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.015 secs
+    Subroutine References                      0.002 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       0.940 secs
+    X86 Function Callee Purge                  0.002 secs
+    x86 Constant Reference Analyzer            0.029 secs
+-----------------------------------------------------
+     Total Time   3 secs
+-----------------------------------------------------
+  
+2026-12-02 22:07:06 DEBUG (ToolTaskManager) Start: Auto Analysis  
+2026-12-02 22:07:06 DEBUG (ToolTaskManager) Completed: Auto Analysis (0.0 secs)  
+2026-12-02 22:07:06 DEBUG (ToolTaskManager) Task Completed: Auto Analysis (3.999 secs)  
+2026-12-02 22:07:06 DEBUG (ToolTaskManager) Background processing complete (4.0 secs)  
+2026-12-02 22:07:48 INFO  (RecoveryMgr) Wed Dec 02 22:07:48 EST 2026 Recovery snapshot created: /home/josh/school/ctf/project.rep/idata/00/~00000004.db/snapshotA.grf  
