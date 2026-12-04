@@ -3,6 +3,8 @@
   lib,
   pkgs,
   modulesPath,
+  system,
+  pwndbg,
   ...
 }: {
   imports = [
@@ -10,6 +12,10 @@
   ];
 
   networking.hostName = "stryver";
+
+  environment.systemPackages = [
+    pwndbg.packages.${system}.default
+  ];
 
   services.resolved = {
     enable = true;
@@ -57,6 +63,14 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [9000];
+  };
+
+  services.thermald.enable = true;
+  services.tlp.enable = true;
 
   system.stateVersion = "26.05"; # Did you read the comment?
 }

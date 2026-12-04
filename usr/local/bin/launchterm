@@ -1,7 +1,17 @@
 #!/usr/bin/env zsh
-dir=$(ls -lah /proc/$(pgrep -P $(xdotool getwindowpid $(xdotool getwindowfocus)) zsh | head -n1)/cwd | awk '{print $NF}')
-if [ -d "$dir" ]; then
-  wezterm start --always-new-process --cwd "$dir"
+# Open a new kitty window in the directory of the focused terminal's shell.
+if [[ -n $NIRI_SOCKET ]]; then
+  pid=$(niri msg --json focused-window 2>/dev/null | jq -r '.pid // empty')
 else
-  wezterm start --always-new-process
+  pid=$(xdotool getwindowpid "$(xdotool getwindowfocus)" 2>/dev/null)
+fi
+dir=
+if [[ -n $pid ]]; then
+  shell=$(pgrep -P "$pid" zsh | head -n1)
+  [[ -n $shell ]] && dir=$(readlink "/proc/$shell/cwd")
+fi
+if [[ -d $dir ]]; then
+  exec kitty --directory "$dir"
+else
+  exec kitty
 fi

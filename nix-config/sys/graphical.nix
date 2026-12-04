@@ -8,7 +8,17 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
-    ioquake3
+    ltrace
+    pwndbg.packages.${system}.default
+    pwninit
+    prismlauncher
+    kitty
+    steam
+    sqlitebrowser
+    patchelf
+    # pwninit
+    musescore
+    # ioquake3
     brightnessctl
     alsa-utils
     calibre
@@ -20,12 +30,12 @@
     # radare2
     (python3.withPackages (ps: with ps; [pwntools]))
     xxd
-    asm-lsp
+    # asm-lsp
     wl-mirror
     direnv
-    vscode
+    # vscode
     go-2fa
-    kdlfmt
+    # kdlfmt
     xwayland-satellite.packages.${system}.default
     alacritty
     typst
@@ -34,7 +44,7 @@
     atool
     gimp
     anki
-    azahar
+    # azahar
     pavucontrol
     delta
     clang-tools
@@ -58,14 +68,14 @@
     stow
     ty
     unzip
-    wezterm
+    kitty
     wget
     wl-clipboard
     xdotool
     yazi
     yt-dlp
     zoxide
-    google-chrome
+    # google-chrome
     sshpass
     gdb
     file
@@ -107,6 +117,7 @@
     noto-fonts
     noto-fonts-color-emoji
     noto-fonts-cjk-sans
+    nerd-fonts.jetbrains-mono
   ];
 
   programs.niri.enable = true;

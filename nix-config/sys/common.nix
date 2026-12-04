@@ -9,6 +9,10 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
+    pciutils
+    pstree
+    netcat-openbsd
+    sqlite
     claude-code.packages.${system}.default
     mold
     btop
@@ -23,7 +27,12 @@
     borgbackup
     tmux
     libnotify
+    man-pages
+    man-pages-posix
   ];
+
+  documentation.dev.enable = true;
+  documentation.man.generateCaches = true;
 
   services.udisks2.enable = true;
 
@@ -115,4 +124,8 @@
   services.upower.enable = true;
 
   networking.firewall.allowedTCPPorts = [22];
+
+  boot.kernel.sysctl = {
+    "net.ipv6.conf.all.forwarding" = 1;
+  };
 }

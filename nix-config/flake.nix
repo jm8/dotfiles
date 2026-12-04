@@ -43,6 +43,15 @@
         nixos-hardware.nixosModules.framework-12th-gen-intel
       ];
     };
+    nixosConfigurations.copperfield = nixpkgs.lib.nixosSystem {
+      inherit system;
+      specialArgs = attrs // {inherit pkgs system;};
+      modules = [
+        ./sys/common.nix
+        ./sys/graphical.nix
+        ./sys/copperfield.nix
+      ];
+    };
 
     nixosConfigurations.estella = nixpkgs.lib.nixosSystem {
       inherit system;
