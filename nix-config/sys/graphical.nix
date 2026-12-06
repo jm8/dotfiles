@@ -8,6 +8,7 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
+    volatility3
     zathura
     ltrace
     pwndbg.packages.${system}.default
