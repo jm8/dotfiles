@@ -2,7 +2,7 @@
 
 output "DP-3" {
     mode "3840x2160@23.976"
-    scale 1
+    scale 3
     position x=0 y=0
 }
 
