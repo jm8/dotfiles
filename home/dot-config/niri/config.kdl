@@ -113,7 +113,7 @@ switch-events {
 // https://niri-wm.github.io/niri/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    background-color "#303446"
+    // background-color "#303446"
     gaps 16
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
