@@ -9,6 +9,7 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
+    aria2
     pciutils
     pstree
     netcat-openbsd
@@ -85,6 +86,7 @@
   virtualisation.docker.enable = true;
 
   networking.networkmanager.enable = true;
+  networking.networkmanager.packages = with pkgs; [networkmanager-openvpn];
 
   time.timeZone = "America/New_York";
 
