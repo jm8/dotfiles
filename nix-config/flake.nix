@@ -20,6 +20,10 @@
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
     };
+    nix-pia-vpn = {
+      url = "github:rcambrj/nix-pia-vpn";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -61,6 +65,7 @@
         ./sys/graphical.nix
         ./sys/server.nix
         ./sys/estella.nix
+        ./sys/pia.nix
       ];
     };
   };
