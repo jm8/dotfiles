@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Quickly change the refresh rate of a niri output, keeping its resolution.
+set -euo pipefail
+
+usage() {
+	cat <<'USAGE'
+usage: hz [-o OUTPUT] [RATE]
+
+  hz          pick a rate with fzf
+  hz 24       switch to 24.000 Hz
+  hz 23       switch to the closest rate less than 1 Hz away (23.976)
+  hz -l       list rates at the current resolution
+
+OUTPUT defaults to the focused output. The change is temporary: it is not
+written to the niri config.
+USAGE
+}
+
+die() { echo "hz: $*" >&2; exit 1; }
+
+output= list= rate=
+while [ $# -gt 0 ]; do
+	case $1 in
+		-h|--help) usage; exit ;;
+		-l|--list) list=1 ;;
+		-o|--output) [ $# -ge 2 ] || die "$1 needs an output name"; output=$2; shift ;;
+		-*) die "unknown option: $1 (see hz --help)" ;;
+		*) [ -z "$rate" ] || die "only one rate allowed"; rate=$1 ;;
+	esac
+	shift
+done
+[[ -z $rate || $rate =~ ^[0-9]+(\.[0-9]+)?$ ]] || die "not a rate: $rate"
+
+if [ -z "$output" ]; then
+	output=$(niri msg --json focused-output | jq -r '.name // empty')
+	[ -n "$output" ] || die "no focused output, use -o"
+fi
+
+info=$(niri msg --json outputs | jq -c --arg o "$output" '.[$o] // empty')
+[ -n "$info" ] || die "no such output: $output"
+jq -e '.current_mode != null' <<<"$info" >/dev/null || die "$output has no current mode (is it off?)"
+
+res=$(jq -r '.modes[.current_mode] | "\(.width)x\(.height)"' <<<"$info")
+current=$(jq -r '.modes[.current_mode].refresh_rate' <<<"$info")
+# Rates in mHz at the current resolution, highest first, without duplicates.
+rates=$(jq -r '.modes[.current_mode] as $c
+	| [.modes[] | select(.width == $c.width and .height == $c.height) | .refresh_rate]
+	| unique | reverse[]' <<<"$info")
+
+show() {
+	awk -v cur="$current" '{ printf "%.3f%s\n", $1 / 1000, ($1 == cur ? " *" : "") }' <<<"$rates"
+}
+
+if [ -n "$list" ]; then
+	echo "$output $res"
+	show
+	exit
+fi
+
+if [ -z "$rate" ]; then
+	pick=$(show | fzf --height=~40% --reverse --prompt="$output $res @ ") || exit 0
+	rate=${pick%% *}
+fi
+
+match=$(awk -v want="$rate" '
+	{ d = $1 - want * 1000; if (d < 0) d = -d }
+	d < 1000 && (best == "" || d < bestd) { best = $1; bestd = d }
+	END { if (best != "") printf "%.3f", best / 1000 }' <<<"$rates")
+[ -n "$match" ] || die "no ${rate} Hz mode at $res; available: $(show | tr '\n' ' ')"
+
+niri msg output "$output" mode "$res@$match" >/dev/null
+echo "$output: $res @ $match Hz"
