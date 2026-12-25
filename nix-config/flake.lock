@@ -35,11 +35,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797998509,
-        "narHash": "sha256-wI35Ogn2T+QDwIQ96Gx02GfbLqFeN/ZjeOp/JfpOsNw=",
+        "lastModified": 1798084898,
+        "narHash": "sha256-Ztv4tcifZcam+a2qGNeJLWXaCfAYe+FKeMT93eXHAXs=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "d6b67cc7cf8899ff0a5ef344b2973f84d621cf40",
+        "rev": "474379da59b9ff0a2cdeadc64eabdc738071cfd0",
         "type": "github"
       },
       "original": {
@@ -91,11 +91,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798001356,
-        "narHash": "sha256-nBjtRxFPBLTvEZjzn0OJf9hiyYl4+MUai2gRO1JJ65w=",
+        "lastModified": 1798086822,
+        "narHash": "sha256-GbVe1L+kBYQgGomXvZ2tgt9i3SZsPpVt1Yzh1A1Vtxk=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "a9ce5bcccbe7e932470190ef344b8c954e31ad68",
+        "rev": "28f2804242f1398d03584562510cc6874f93b188",
         "type": "github"
       },
       "original": {
@@ -234,11 +234,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797970292,
-        "narHash": "sha256-nDLSFY559gPKWCf+isHyvlyMfNj3H51gd9TNjl4MPFo=",
+        "lastModified": 1798041100,
+        "narHash": "sha256-kUYDgvL/JFMYxYHkaA4J4HrRTbUn62uZqHCoRx28L9E=",
         "owner": "pwndbg",
         "repo": "pwndbg",
-        "rev": "229227d526f62112c6eb318c80530c7aa0102482",
+        "rev": "b1a65a651e8c483924e718265583b117490ae3b1",
         "type": "github"
       },
       "original": {
